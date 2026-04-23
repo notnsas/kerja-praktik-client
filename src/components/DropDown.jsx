@@ -1,43 +1,55 @@
+import { Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react'
+import { CheckIcon, ChevronDownIcon } from '@heroicons/react/20/solid'
+import clsx from 'clsx'
+import { useState } from 'react'
 
-import * as MT from "@material-tailwind/react";
+const people = [
+  { id: 1, name: 'Tom Cook' },
+  { id: 2, name: 'Wade Cooper' },
+  { id: 3, name: 'Tanya Fox' },
+  { id: 4, name: 'Arlene Mccoy' },
+  { id: 5, name: 'Devon Webb' },
+]
 
-const DropDown = (props) => {
-  const usersArray = [
-    {
-      id: 1,
-      name: "John Doe",
-      imgUrl: "https://randomuser.me/api/portraits/men        /1.jpg",
-    },
-    {
-      id: 2,
-      name: "Jane Smith",
-      imgUrl: "https://randomuser.me/api/portraits/women/2.jpg",
-    },
-    {
-      id: 3,
-      name: "Alice Johnson",
-      imgUrl: "https://randomuser.me/api/portraits/women/3.jpg",
-    },
-    {
-      id: 4,
-      name: "Bob Brown",
-      imgUrl: "https://randomuser.me/api/portraits/men/4.jpg",
-    },
-  ]
-  console.log(MT);
+const DropDown = () => {
+  const [selected, setSelected] = useState(people[1])
 
   return (
-    <div></div>
-    // <Menu>
-    //   <MenuHandler>
-    //     <Button>Menu</Button>
-    //   </MenuHandler>
-    //   <MenuList>
-    //     <MenuItem>Menu Item 1</MenuItem>
-    //     <MenuItem>Menu Item 2</MenuItem>
-    //     <MenuItem>Menu Item 3</MenuItem>
-    //   </MenuList>
-    // </Menu>
+    <div className="mx-auto block h-8 w-full">
+      <Listbox value={selected} onChange={setSelected} __demoMode>
+        <ListboxButton
+          className={clsx(
+            'relative block w-full bg-black py-2 pr-8 pl-3 text-left text-sm/6 text-white',
+            'focus:not-data-focus:outline-none data-focus:outline-2 data-focus:-outline-offset-2 data-focus:outline-white/25'
+          )}
+        >
+          {selected.name}
+          <ChevronDownIcon
+            className="group pointer-events-none absolute top-2.5 right-2.5 size-4 fill-white/60"
+            aria-hidden="true"
+          />
+        </ListboxButton>
+        <ListboxOptions
+          anchor="bottom"
+          transition
+          className={clsx(
+            'w-(--button-width) rounded-xl border border-white/5 bg-black p-1 [--anchor-gap:--spacing(1)] focus:outline-none',
+            'transition duration-100 ease-in data-leave:data-closed:opacity-0'
+          )}
+        >
+          {people.map((person) => (
+            <ListboxOption
+              key={person.name}
+              value={person}
+              className="group flex cursor-default items-center gap-2 rounded-lg px-3 py-1.5 select-none data-focus:bg-white/10"
+            >
+              <CheckIcon className="invisible size-4 fill-white group-data-selected:visible" />
+              <div className="text-sm/6 text-white">{person.name}</div>
+            </ListboxOption>
+          ))}
+        </ListboxOptions>
+      </Listbox>
+    </div>
   )
 }
 

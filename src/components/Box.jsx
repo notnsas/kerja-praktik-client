@@ -1,6 +1,6 @@
 import DropDown from "./DropDown"
 const Box = (props) => (
-  <div>
+  <div className="p-10 flex flex-row min-h-screen justify-center items-center">
     <section className="w-full max-w-md">
       <div className="rounded-none bg-white p-8 shadow-sm">
         <div className="mb-8 text-center">
@@ -14,7 +14,7 @@ const Box = (props) => (
         </div>
 
         <form className="space-y-6">
-          <DropDown />
+          <DropDown/>
           {/* <div>
             <label htmlFor="email" className="mb-2 block text-sm font-medium text-gray-700">Email Address</label>
             <input type="email" id="email" name="email" className="w-full border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-transparent focus:ring-2 focus:ring-black focus:outline-none" placeholder="your.email@example.com" required />
