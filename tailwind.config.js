@@ -18,10 +18,14 @@ export default {
 
   theme: {
 
-    extend: {},
+    extend: {
+    fontFamily: {
+      jk: ['"Plus Jakarta Sans"', 'sans-serif'],
+    },
+  },
 
   },
 
-  plugins: [mtConfig],
+  plugins: [mtConfig, require('flowbite/plugin'),],
 
 }
