@@ -15,8 +15,8 @@ import PredictionResultsPage from './pages/PredictionResultsPage.jsx'
 
 
 const App = () => {
-  const [hotels, setHotels] = useState('')
-  const [rooms, setRooms] = useState('')
+  const [hotels, setHotels] = useState([])
+  const [rooms, setRooms] = useState([])
   const [selectedHotel, setSelectedHotel] = useState({ id: 163277, name: 'Grand Hyatt Jakarta' })
   const [selectedRoom, setSelectedRoom] = useState({ id: 1, name: 'Deluxe Room' })
   const [isLoading, setIsLoading] = useState(true)

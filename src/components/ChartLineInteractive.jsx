@@ -46,6 +46,8 @@ const ChartLineInteractive = ({ chartData = [] }) => {
     [chartData]
   )
 
+  console.log('total', total);
+
   return (
     <Card className="py-4 sm:py-0 bg-surface-container-low w-full ">
       <CardHeader className="flex flex-col items-stretch border-b p-0! sm:flex-row bg-secondary-container">
@@ -126,6 +128,7 @@ const ChartLineInteractive = ({ chartData = [] }) => {
               stroke={`var(--color-${activeChart})`}
               strokeWidth={2}
               dot={false}
+              connectNulls={true}
             />
           </LineChart>
         </ChartContainer>

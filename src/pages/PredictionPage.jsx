@@ -43,7 +43,7 @@ const PredictionPage = (props) => {
         </div>
 
       </div>
-      <div className="flex flex-row justify-center w-13/10 p-10 gap-10 h-[600px]">
+      <div className="flex flex-row justify-center w-2/3 p-10 gap-10 h-fit">
         <Box
           handlePrediction={props.handlePrediction}
           hotels={props.hotels}
@@ -53,7 +53,7 @@ const PredictionPage = (props) => {
           setSelectedHotel={props.setSelectedHotel}
           setSelectedRoom={props.setSelectedRoom}
         />
-        <div className="w-[20%] flex flex-col gap-4">
+        <div className="w-[50%] flex flex-col h-full gap-4">
           <div>
             <h2 className="font-bold">Forecasting Harga Kamar Hotel</h2>
             <p className="text-sm text-gray-500 mt-2 text-justify">

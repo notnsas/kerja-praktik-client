@@ -8,7 +8,7 @@ const Box = (props) => {
   console.log('handlePrediction', props.handlePrediction)
 
   return (
-    <div className=" flex flex-row min-h-screen justify-center bg-background">
+    <div className=" flex flex-row justify-center w-[40%] bg-background">
       <section className="w-full max-w-md">
         <div className="rounded-lg bg-surface-container-low p-15 shadow-lg outline outline-1 outline-outline-variant">
           <div className="mb-8 text-center">

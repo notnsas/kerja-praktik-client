@@ -5,23 +5,9 @@ import clsx from 'clsx'
 import { useState } from 'react'
 
 const DropDown = ({items, formName, selected, setSelected}) => {
-  // const [selected, setSelected] = useState(items[1])
-  // const hotels = [
-  //   { id: 1, name: 'Grand Hyatt Jakarta' },
-  //   { id: 2, name: 'Hotel Indonesia Kempinski' },
-  //   { id: 3, name: 'The Ritz-Carlton Jakarta' },
-  //   { id: 4, name: 'Ayana Resort Bali' },
-  //   { id: 5, name: 'Padma Hotel Bandung' },
-  // ]
-  // const rooms = [
-  //   { id: 1, name: 'Deluxe Room' },
-  //   { id: 2, name: 'Superior Room' },
-  //   { id: 3, name: 'Suite Room' },
-  //   { id: 4, name: 'Family Room' },
-  //   { id: 5, name: 'Presidential Suite' },
-  // ]
+  
   console.log('selected', selected)
-  console.log('items', items)
+  console.log('items adalah', items)
   return (
     <div>
       <label htmlFor="email" className="mb-2 block text-sm font-medium text-gray-700">{formName}</label>

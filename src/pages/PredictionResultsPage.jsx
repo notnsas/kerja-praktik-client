@@ -30,12 +30,13 @@ const columns = [
     // id: "Prediction",
     // Custom formatting so the raw number looks like $685,855.53
     cell: ({ row }) => {
+      
       const amount = parseFloat(row.getValue("prediction"))
-      const formatted = new Intl.NumberFormat("id-ID", {
+      const formatted = amount ? new Intl.NumberFormat("id-ID", {
         style: "currency",
         currency: "IDR",
-      }).format(amount);
-      
+      }).format(amount) : "N/A"
+
       return <div className="text-left font-medium bg-surface-container-low">{formatted}</div>
     },
   },
