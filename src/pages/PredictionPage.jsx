@@ -6,6 +6,15 @@ import PhoneButton from "../components/PhoneButton"
 import NavigationBar from '../components/NavigationBar'
 import TutorialCard from "../components/TutorialCard"
 import DividerWithText from "../components/DividerWithText"
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import { motion } from "framer-motion"
 import { HR } from "flowbite-react"
 import { Brain, Cpu } from "lucide-react"
@@ -39,7 +48,6 @@ const PredictionPage = (props) => {
             historical trends (2022-2026) and the power of LightGBM to produce precise 2027 
             forecasts for Maximizing Revenue, Dynamic Rate Tuning, and Market Adaptation.
           </p>
-
         </div>
 
       </div>
@@ -78,11 +86,29 @@ const PredictionPage = (props) => {
       <hr /> */}
       {/* <hr className="w-[98%] border-t-1.5 border-outline-variant mx-20 pb-10" /> */}
       <div className="bg-tertiary w-full min-h-screen bg-[image:radial-gradient(#ffffff33_1px,_transparent_1px)] bg-[size:20px_20px] flex flex-col justify-center items-center w-full h-full py-10">
-        <div className="flex flex-col bg-tertiary rounded-lg justify-center items-center gap-10 w-2/3 p-10 backdrop-blur-lg">
-        <p className="text-[28px] font-jk font-medium tracking-[-0.01em] leading-snug text-on-tertiary">
+        <div className="flex flex-row bg-tertiary rounded-lg justify-center items-center gap-10 w-2/3 p-10 backdrop-blur-lg">
+          <div className="flex flex-col gap-4">
+              <img
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945"
+                alt="Hotel"
+                className="w-full h-full object-cover rounded-sm object-center"
+              />
+              <Card className="rounded-sm bg-surface-container-low">
+                <CardContent>
+                  <p className="text-on-surface text-justify">Aria Santoso is a 27-year-old front desk supervisor working at The Westin Jakarta who is passionate about hospitality and luxury hotel experiences. Originally from Yogyakarta, she started her career as a hotel intern and gradually worked her way up through hard work and attention to detail. Known for staying calm during stressful situations, Aria enjoys creating memorable experiences for guests and has a soft spot for elegant hotel interiors, signature scents, and cozy lounge music. Outside of work, she loves café hopping, traveling, and making aesthetic content about hotel room setups and hidden staycation spots.</p>
+                </CardContent>
+              </Card>
+            <div className="bg-red-500">sw</div>
+            <div className="bg-red-500">sw</div>
+          </div>
+          <div className="flex flex-col gap-4">
+            <div className="bg-red-500">sw</div>
+            <div className="bg-red-500">sw</div>
+          </div>
+        {/* <p className="text-[28px] font-jk font-medium tracking-[-0.01em] leading-snug text-on-tertiary">
           Contoh Hasil Prediksi
-        </p>
-        <DividerWithText children={"1"} align="left"/>
+        </p> */}
+        {/* <DividerWithText children={"1"} align="left"/>
         <TutorialCard 
           heading="Langkah 1: Memilih Hotel dan Kamar"
           content="Pertama sebelum prediksi kita akan ada di home terlebih dahulu untuk memilih hotel dan kamar yang ingin diprediksi."
@@ -97,13 +123,12 @@ const PredictionPage = (props) => {
           isReversed={true}
         />
         <DividerWithText children={"3"}/>
-        {/* <hr className="w-[44%] border-t-1.5 border-outline-variant mx-20" /> */}
         <TutorialCard 
           heading="Langkah 3: Analisis Tren & Hasil Prediksi"
           content="Setelah memilih hotel dan tipe kamar, pengguna akan diarahkan ke halaman hasil prediksi yang menampilkan analisis interaktif tren harga kamar hingga tahun 2027."
           image_url="static/hasil_pred_2.png"
           isReversed={false}
-        />
+        /> */}
       </div>
       </div>
     </div> 

@@ -34,24 +34,6 @@ const Box = (props) => {
           <form className="space-y-6">
             <DropDown items={props.hotels} formName="Hotel" selected={props.selectedHotel} setSelected={props.setSelectedHotel} />
             <DropDown items={props.rooms} formName="Room" selected={props.selectedRoom} setSelected={props.setSelectedRoom} />
-            {/* <div>
-              <label htmlFor="email" className="mb-2 block text-sm font-medium text-gray-700">Email Address</label>
-              <input type="email" id="email" name="email" className="w-full border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-transparent focus:ring-2 focus:ring-black focus:outline-none" placeholder="your.email@example.com" required />
-            </div>
-
-            <div>
-              <div className="mb-2 flex items-center justify-between">
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700">Password</label>
-                <a href="#" className="text-sm text-gray-600 transition-colors hover:text-black">Forgot password?</a>
-              </div>
-              <input type="password" id="password" name="password" className="w-full border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-transparent focus:ring-2 focus:ring-black focus:outline-none" placeholder="Enter your password" required />
-            </div>
-
-            <div className="flex items-center">
-              <input type="checkbox" id="remember" name="remember" className="h-4 w-4 rounded border-gray-300 text-black focus:ring-black" />
-              <label htmlFor="remember" className="ml-2 block text-sm text-gray-700"> Remember me </label>
-            </div> */}
-
             <button type="submit" onClick={(e) => props.handlePrediction(e, props.selectedHotel, props.selectedRoom)} className="w-full bg-primary rounded-lg mt-3 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-gray-800">Prediksi</button>
           </form>
         </div>
