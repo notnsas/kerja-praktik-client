@@ -33,7 +33,7 @@ const DropDown = ({items, formName, selected, setSelected, setHasPredictionChang
           anchor="bottom"
           transition
           className={clsx(
-            'w-(--button-width) rounded-xl border border-outline-variant bg-surface-container-highest p-1 focus:outline-none mt-1',
+            'z-[999] w-(--button-width) rounded-xl border border-outline-variant bg-surface-container-highest p-1 focus:outline-none mt-1',
             
             // animation base
             'transition duration-100 ease-out',

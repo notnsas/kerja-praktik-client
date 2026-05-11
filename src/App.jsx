@@ -129,8 +129,22 @@ const App = () => {
       <PredictionInfographic hotel={selectedHotel} room={selectedRoom} downloadPDF={downloadPDF} />
       <Routes> 
         <Route path="/" element={<PredictionPage handlePrediction={handlePrediction} hotels={hotels} rooms={rooms} selectedHotel={selectedHotel} selectedRoom={selectedRoom} setSelectedHotel={setSelectedHotel} setSelectedRoom={setSelectedRoom} setHasPredictionChanged={setHasPredictionChanged} downloadPDF={downloadPDF}/>} />
-        <Route path="/home" element={<PredictionInfographic hotel={selectedHotel} room={selectedRoom} downloadPDF={downloadPDF} />} />
-        <Route path="/predictionresult" element={<PredictionResultsPage hotel={selectedHotel} room={selectedRoom} prediction={prediction} average2026={average2026} hasPredictionChanged={hasPredictionChanged} />} />
+        <Route 
+          path="/predictionresult" 
+          element={<PredictionResultsPage 
+            hotel={selectedHotel} 
+            room={selectedRoom} 
+            prediction={prediction} 
+            average2026={average2026} 
+            hasPredictionChanged={hasPredictionChanged} 
+            handlePrediction={handlePrediction}
+            rooms={rooms}
+            hotels={hotels}
+            selectedHotel={selectedHotel}
+            selectedRoom={selectedRoom}
+            setSelectedHotel={setSelectedHotel}
+            setSelectedRoom={setSelectedRoom}
+            setHasPredictionChanged={setHasPredictionChanged}/>} />
       </Routes>
     </div>
   )

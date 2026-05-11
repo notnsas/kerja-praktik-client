@@ -9,6 +9,7 @@ import {
   useReactTable,
 } from "@tanstack/react-table"
 import { Spinner } from 'flowbite-react'
+import DialogPredictAgain from '../components/DialogPredictAgain'
 import ChartLineInteractive from '../components/ChartLineInteractive'
 import NavigationBar from '../components/NavigationBar'
 import DataTableViewOptions from '../components/DataTableViewOptions'
@@ -145,9 +146,26 @@ const PredictionResultsPage = (props) => {
         transition={{ duration: 0.4 }}
       >
         <div className='flex flex-col gap-3 mx-auto justify-center items-center xl:w-5/10 lg:w-7/10 w-8/10 my-10'>
-          <div className='rounded-lg p-2 w-full'>
+          <div className='flex flex-row justify-between items-center rounded-lg p-2 w-full'>
             <p className='font-bold'>{props.hotel.name} / {props.room.name}</p>
-            <p></p>
+            <DialogPredictAgain 
+              handlePrediction={props.handlePrediction}
+              hotels={props.hotels}
+              rooms={props.rooms}
+              selectedHotel={props.selectedHotel}
+              selectedRoom={props.selectedRoom}
+              setSelectedHotel={props.setSelectedHotel}
+              setSelectedRoom={props.setSelectedRoom}
+              setHasPredictionChanged={props.setHasPredictionChanged}
+
+
+              // handlePrediction={handlePrediction}
+              // rooms={rooms}
+              // selectedRoom={selectedRoom}
+              // setSelectedHotel={setSelectedHotel}
+              // setSelectedRoom={setSelectedRoom}
+              // setHasPredictionChanged={setHasPredictionChanged}
+            />
           </div>
           <ChartLineInteractive chartData={prediction}/>
         </div>

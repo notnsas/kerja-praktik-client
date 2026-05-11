@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 const Box = (props) => {
 
-  console.log('props', props)
+  console.log('props in box', props)
 
   console.log('handlePrediction', props.handlePrediction)
 
