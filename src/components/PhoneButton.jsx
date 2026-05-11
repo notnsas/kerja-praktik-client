@@ -25,7 +25,11 @@ export default function PhoneButton({ className }) {
       Icon={PhoneIcon}
       text="Telepon" // Ganti dengan "Hubungi Kami" atau "Kontak" jika lebih cocok untuk proyek KP kamu
       className={className}
-      link={'tel:+6285800605044'}
+      onClick={() => window.open(
+        'https://wa.me/6285800605044',
+        '_blank',
+        'noopener,noreferrer'
+      )}
     />
   );
 }
