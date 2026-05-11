@@ -34,6 +34,8 @@ import { HR } from "flowbite-react"
 import { Brain, Cpu } from "lucide-react"
 
 const PredictionPage = (props) => {
+  console.log('props in prediction', props)
+  console.log('rooms in prediction', props.rooms)
   return (
     <div className="flex flex-col items-center w-full h-full">
       <div className="relative w-full h-[250px] md:h-[320px] lg:h-[400px] overflow-hidden">
@@ -104,12 +106,7 @@ const PredictionPage = (props) => {
         <h1 className="text-4xl md:text-5xl font-serif text-white pb-6 border-b border-white/20 mb-10">
           Profile Hotel & Tipe Kamar yang Dipilih
         </h1>
-        {/* <div className="w-full h-[1px] bg-white/20 my-8" /> */}
-        {/* <img
-            src="https://images.unsplash.com/photo-1566073771259-6a8506099945"
-            alt="Hotel"
-            className="w-[95%] h-[200px] object-cover rounded-sm object-center"
-          /> */}
+
         <motion.div
           // 1. Definisikan Keadaan Awal (Tersembunyi, sedikit di bawah, agak nge-blur)
           initial={{ opacity: 0, y: 30, scale: 0.98, filter: "blur(5px)" }}
@@ -142,48 +139,23 @@ const PredictionPage = (props) => {
               </p>
               <div className="h-[2px] w-12 bg-orange-500 rounded-full" />
             </CardContent>
-            <p className="text-on-primary text-justify">Aria Santoso is a 27-year-old front desk supervisor working at The Westin Jakarta who is passionate about hospitality and luxury hotel experiences. Originally from Yogyakarta, she started her career as a hotel intern and gradually worked her way up through hard work and attention to detail. Known for staying calm during stressful situations, Aria enjoys creating memorable experiences for guests and has a soft spot for elegant hotel interiors, signature scents, and cozy lounge music. Outside of work, she loves café hopping, traveling, and making aesthetic content about hotel room setups and hidden staycation spots.</p>
+            <p className="text-on-primary text-justify">
+              {/* Aria Santoso is a 27-year-old front desk supervisor working at The Westin Jakarta who is passionate about hospitality and luxury hotel experiences. Originally from Yogyakarta, she started her career as a hotel intern and gradually worked her way up through hard work and attention to detail. Known for staying calm during stressful situations, Aria enjoys creating memorable experiences for guests and has a soft spot for elegant hotel interiors, signature scents, and cozy lounge music. Outside of work, she loves café hopping, traveling, and making aesthetic content about hotel room setups and hidden staycation spots. */}
+              {props.selectedHotel.description}
+
+            </p>
             
             <img
-            src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267"
+            // src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267"
+            src={props.selectedHotel.image_link}
             alt="Hotel"
             className="w-full h-[500px] object-cover rounded-sm object-center"
           />
-
-              {/* <Card className="relative w-full pt-0 bg-primary-container">
-                <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
-                <img
-                  src="https://images.unsplash.com/photo-1566073771259-6a8506099945"
-                  alt="Hotel"
-                  className="relative z-20 aspect-video w-full object-cover"
-                />
-                <CardHeader>
-                  
-                  <CardTitle className="text-on-primary-container">Hotel Gili Trawangan</CardTitle>
-                  <CardDescription>
-                    <p className="text-on-primary-container text-justify">Aria Santoso is a 27-year-old front desk supervisor working at The Westin Jakarta who is passionate about hospitality and luxury hotel experiences. Originally from Yogyakarta, she started her career as a hotel intern and gradually worked her way up through hard work and attention to detail. Known for staying calm during stressful situations, Aria enjoys creating memorable experiences for guests and has a soft spot for elegant hotel interiors, signature scents, and cozy lounge music. Outside of work, she loves café hopping, traveling, and making aesthetic content about hotel room setups and hidden staycation spots.</p>
-                  </CardDescription>
-                </CardHeader>
-                <CardFooter className="flex justify-center bg-secondary-container">
-                  <Button className="w-[99%]">View Event</Button>
-                </CardFooter>
-              </Card> */}
-              {/* <Card className="rounded-sm bg-surface-container-low h-fit">
-                <CardContent>
-                  <p className="text-on-surface text-justify">Aria Santoso is a 27-year-old front desk supervisor working at The Westin Jakarta who is passionate about hospitality and luxury hotel experiences. Originally from Yogyakarta, she started her career as a hotel intern and gradually worked her way up through hard work and attention to detail. Known for staying calm during stressful situations, Aria enjoys creating memorable experiences for guests and has a soft spot for elegant hotel interiors, signature scents, and cozy lounge music. Outside of work, she loves café hopping, traveling, and making aesthetic content about hotel room setups and hidden staycation spots.</p>
-                </CardContent>
-              </Card> */}
           </div>
           <div className="hidden md:block w-[1px] self-stretch bg-gradient-to-b from-transparent via-white/20 to-transparent mx-4" />
           <div 
-            className="flex flex-col w-[30%] gap-4 h-auto overflow-hidden shadow-xl"
+            className="flex flex-col w-[30%] gap-4 h-auto overflow-hidden"
           >
-            {/* <CardContent className="space-y-1 w-full rounded-sm">
-              <p className="text-2xl font-bold tracking-tight text-on-tertiary uppercase text-center">
-                Maps
-              </p>
-  
-            </CardContent> */}
             <Card className="h-[48%] p-0 overflow-hidden bg-surface-container-low">
               <CardHeader className="pt-2">
                 <CardTitle>Maps</CardTitle>
@@ -207,43 +179,19 @@ const PredictionPage = (props) => {
               </CardHeader>
               <CardContent className="bg-secondary-container py-2">
                <ul className="list-disc space-y-2 pl-5 text-on-secondary-container">
-                <li>Hotel Abam</li>
-                <li>Hotel Gili</li>
-                <li>Grand Palace Hotel</li>
-                <li>Ocean View Resort</li>
-                <li>Sunset Paradise Hotel</li>
-                <li>Royal Garden Inn</li>
-                <li>Mountain Breeze Suites</li>
+                {props.rooms.map((room) => (
+                    <li key={room.id}>
+                    {room.name}
+                    </li>
+                  ))
+                }
               </ul>
               </CardContent>
             </Card>
             <HotelButtons />
             
           </div>
-        {/* <p className="text-[28px] font-jk font-medium tracking-[-0.01em] leading-snug text-on-tertiary">
-          Contoh Hasil Prediksi
-        </p> */}
-        {/* <DividerWithText children={"1"} align="left"/>
-        <TutorialCard 
-          heading="Langkah 1: Memilih Hotel dan Kamar"
-          content="Pertama sebelum prediksi kita akan ada di home terlebih dahulu untuk memilih hotel dan kamar yang ingin diprediksi."
-          image_url="static/hal_awal.png"
-          isReversed={false}
-        />
-        <DividerWithText children={"2"}/>
-        <TutorialCard 
-          heading="Langkah 2: Grafik Prediksi Harga Kamar"
-          content="Setelah memilih hotel dan kamar, kita akan diarahkan ke halaman hasil prediksi yang menampilkan grafik interaktif prediksi harga kamar hingga tahun 2027."
-          image_url="static/hasil_pred_1.png"
-          isReversed={true}
-        />
-        <DividerWithText children={"3"}/>
-        <TutorialCard 
-          heading="Langkah 3: Analisis Tren & Hasil Prediksi"
-          content="Setelah memilih hotel dan tipe kamar, pengguna akan diarahkan ke halaman hasil prediksi yang menampilkan analisis interaktif tren harga kamar hingga tahun 2027."
-          image_url="static/hasil_pred_2.png"
-          isReversed={false}
-        /> */}
+
       </motion.div>
       </div>
     </div> 
