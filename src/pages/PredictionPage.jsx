@@ -95,7 +95,7 @@ const PredictionPage = (props) => {
           {/* </div> */}
           <div className="flex flex-row w-full justify-between">
             <GithubButton className="w-[32%] h-15"/>
-            <BookButton className="w-[32%] h-15"/>
+            <BookButton className="w-[32%] h-15" onClick={props.downloadPDF}/>
             <PhoneButton className="w-[32%] h-15"/>
           </div>
           {/* <HR className='bg-outline-variant' /> */}

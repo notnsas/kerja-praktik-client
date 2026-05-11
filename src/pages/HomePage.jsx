@@ -15,27 +15,34 @@ const PredictionInfographic = (props) => {
   const [average2026, setAverage2026] = useState({})
   const [isLoading, setIsLoading] = useState(true)
 
-  useEffect(() => {
-    if (!props.room?.id || !props.hotel?.id) return;
+  if (!props.hasPredictionChanged) {
+    useEffect(() => {
+      const fetchPrediction = async () => {
+        setIsLoading(true)
+        const newPrediction = await predictionService.postPrediction({room_id:props.room.id, property_id:props.hotel.id})
+        console.log('prediction', newPrediction.forecast)
+        setPrediction(newPrediction.forecast)
+        setIsLoading(false)
+      }
 
-    const fetchPrediction = async () => {
-      setIsLoading(true)
-      const newPrediction = await predictionService.postPrediction({
-        room_id: props.room.id, 
-        property_id: props.hotel.id
-      })
-      setPrediction(newPrediction.forecast)
+      const fetchAverage2026 = async () => {
+        const newAverage2026 = await predictionService.getAverage2026(props.room.id)
+        console.log('average2026', newAverage2026)
+        setAverage2026(newAverage2026)
+      }
+
+      fetchAverage2026()
+        .catch(console.error)
+      fetchPrediction()
+        .catch(console.error)
+    }, [])
+  } else {
+    useEffect(() => {
+      setPrediction(props.prediction)
+      setAverage2026(props.average2026)
       setIsLoading(false)
-    }
-
-    const fetchAverage2026 = async () => {
-      const newAverage2026 = await predictionService.getAverage2026(props.room.id)
-      setAverage2026(newAverage2026)
-    }
-
-    fetchAverage2026().catch(console.error)
-    fetchPrediction().catch(console.error)
-  }, [props.room?.id, props.hotel?.id])
+    }, [])
+  }
 
   // Calculations for the trend card
   const thisYearPrice = average2026?.average_price_idr || 0;
@@ -48,35 +55,6 @@ const PredictionInfographic = (props) => {
     : 0;
   const isGrowth = percentageChange > 0;
 
-  const downloadPDF = async () => {
-    const element = document.getElementById("infographic")
-
-    try {
-      // Force it to capture the exact offset height/width
-      const imgData = await toPng(element, {
-        pixelRatio: 2, 
-        backgroundColor: '#ffffff',
-        width: element.offsetWidth,
-        height: element.offsetHeight,
-      })
-
-      const pdfWidth = 210 // Standard width (mm)
-      const pdfHeight = (element.offsetHeight * pdfWidth) / element.offsetWidth
-
-      // MAGIC TRICK: Create a custom PDF size so nothing gets cut off the bottom!
-      const pdf = new jsPDF({
-        orientation: "portrait",
-        unit: "mm",
-        format: [pdfWidth, pdfHeight]
-      })
-
-      pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight)
-      pdf.save(`${props.hotel.name.replace(/\s+/g, '_')}_Infographic.pdf`)
-    } catch (err) {
-      console.error("Error generating PDF:", err)
-    }
-  }
-
   if (isLoading || !props.hotel || !props.room) {
     return (
       <div className="min-h-screen bg-background text-on-background">
@@ -87,7 +65,7 @@ const PredictionInfographic = (props) => {
   }
 
   return (
-    <div className="min-h-screen bg-background text-on-background">
+    <div className="absolute -left-[9999px] top-0 min-h-screen bg-background text-on-background">
       <NavigationBar />
       
       <motion.div
@@ -102,7 +80,7 @@ const PredictionInfographic = (props) => {
             <h2 className="text-2xl font-bold tracking-tight text-on-surface">Executive Forecast Report</h2>
             <p className="text-sm text-on-surface-variant">Review and download your 2027 prediction</p>
           </div>
-          <Button onClick={downloadPDF} className="gap-2 bg-primary hover:bg-primary/90 text-on-primary shadow-sm">
+          <Button onClick={props.downloadPDF} className="gap-2 bg-primary hover:bg-primary/90 text-on-primary shadow-sm">
             <Download size={16} />
             Download PDF
           </Button>
