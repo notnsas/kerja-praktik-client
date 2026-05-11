@@ -19,8 +19,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-// import Map from 'react-map-gl/maplibre'
-// import 'maplibre-gl/dist/maplibre-gl.css'
 import {
   Map,
   MapControls,
@@ -36,6 +34,10 @@ import { Brain, Cpu } from "lucide-react"
 const PredictionPage = (props) => {
   console.log('props in prediction', props)
   console.log('rooms in prediction', props.rooms)
+
+  console.log('props.selectedHotel.latitude', props.selectedHotel.latitude);
+  console.log('props.selectedHotel.longitude', props.selectedHotel.longitude);
+  
   return (
     <div className="flex flex-col items-center w-full h-full">
       <div className="relative w-full h-[250px] md:h-[320px] lg:h-[400px] overflow-hidden">
@@ -162,8 +164,12 @@ const PredictionPage = (props) => {
                   Maps dari {props.selectedHotel.name}
                 </CardDescription>
               </CardHeader>
-              <Map center={[116.04018144232973, -8.351140641747941]} zoom={11}>
-                <MapMarker longitude={116.04018144232973} latitude={-8.351140641747941}>
+              <Map 
+                center={[ props.selectedHotel.longitude,props.selectedHotel.latitude ]} 
+                zoom={11}
+                theme="light"
+              >
+                <MapMarker longitude={props.selectedHotel.longitude} latitude={props.selectedHotel.latitude}>
                   <MarkerContent />
                 </MapMarker>
                 <MapControls />
@@ -187,7 +193,7 @@ const PredictionPage = (props) => {
               </ul>
               </CardContent>
             </Card>
-            <HotelButtons mapsUrl={'https://maps.app.goo.gl/GWAAuRssGWSj5hd28'} bookingUrl={'https://www.booking.com/index.html?aid=2311236;label=en-id-booking-desktop-rKWGitvwSYmk4M4y_JbUbgS652796016228:pl:ta:p1:p2:ac:ap:neg:fi:tikwd-2799674177:lp9246302:li:dec:dm;ws=&gad_source=1&gad_campaignid=19655505996&gclid=Cj0KCQjw_IXQBhCkARIsADqELbLWi_B24Ewz1Ld7v3Y3cBwsXvnE-aa2NCvaxea6wceN7PaoC_Rh4L0aAsPQEALw_wcB&chal_t=1778491309549&force_referer=https%3A%2F%2Fwww.google.com%2F'} />
+            <HotelButtons mapsUrl={props.selectedHotel.maps_link} bookingUrl={props.selectedHotel.booking_link} />
             
           </div>
 

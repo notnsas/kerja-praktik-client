@@ -7,7 +7,7 @@ import Box from './components/Box'
 import Loading from './components/Loading.jsx'
 import PredictionPage from './pages/PredictionPage'
 import PredictionResultsPage from './pages/PredictionResultsPage.jsx'
-
+import PredictionInfographic from './pages/HomePage.jsx'
 
 // import "tailwindcss"
 // import personService from './services/persons'
@@ -17,9 +17,11 @@ import PredictionResultsPage from './pages/PredictionResultsPage.jsx'
 const App = () => {
   const [hotels, setHotels] = useState([])
   const [rooms, setRooms] = useState([])
-  const [selectedHotel, setSelectedHotel] = useState({ id: 163277, name: 'Grand Hyatt Jakarta' })
-  const [selectedRoom, setSelectedRoom] = useState({ id: 1, name: 'Deluxe Room' })
+  const [selectedHotel, setSelectedHotel] = useState({ id: 158986, name: 'Abams Gili Air' })
+  const [selectedRoom, setSelectedRoom] = useState({ id: 350455, name: 'Double Room With Terrace' })
   const [isLoading, setIsLoading] = useState(true)
+  const [prediction, setPrediction] = useState([])
+  const [average2026, setAverage2026] = useState({})
 
   useEffect(() => {
     const fetchHotels = async () => {
@@ -47,6 +49,32 @@ const App = () => {
       .catch(console.error)
   }, [selectedHotel.id])
 
+  useEffect(() => {
+      const fetchPrediction = async () => {
+        // setIsLoading(true)
+        const newPrediction = await predictionService.postPrediction({room_id: selectedRoom.id, property_id: selectedHotel.id})
+        console.log('prediction', newPrediction.forecast)
+        setPrediction(newPrediction.forecast)
+        // setIsLoading(false)
+      }
+  
+      const fetchAverage2026 = async () => {
+        const newAverage2026 = await predictionService.getAverage2026(selectedRoom.id)
+        console.log('average2026', newAverage2026)
+        setAverage2026(newAverage2026)
+      }
+  
+      fetchAverage2026()
+        .catch(console.error)
+      fetchPrediction()
+        .catch(console.error)
+
+      console.log('prediction in app', prediction)
+      console.log('average2026 in app', average2026)
+      console.log('selectedRoom.id in app', selectedRoom.id)
+      console.log('selectedHotel.id in app', selectedHotel.id)
+    }, [selectedRoom.id, selectedHotel.id])
+
   console.log('selectedhotel', selectedHotel)
   const navigate = useNavigate()
   const handlePrediction = (e, newHotel, newRoom) => {
@@ -69,7 +97,8 @@ const App = () => {
     <div>
       <Routes> 
         <Route path="/" element={<PredictionPage handlePrediction={handlePrediction} hotels={hotels} rooms={rooms} selectedHotel={selectedHotel} selectedRoom={selectedRoom} setSelectedHotel={setSelectedHotel} setSelectedRoom={setSelectedRoom}/>} />
-        <Route path="/predictionresult" element={<PredictionResultsPage hotel={selectedHotel} room={selectedRoom} />} />
+        <Route path="/home" element={<PredictionInfographic hotel={selectedHotel} room={selectedRoom} />} />
+        <Route path="/predictionresult" element={<PredictionResultsPage hotel={selectedHotel} room={selectedRoom} prediction={prediction} average2026={average2026} />} />
       </Routes>
     </div>
   )

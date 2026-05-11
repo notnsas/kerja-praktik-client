@@ -15,6 +15,7 @@ import DataTableViewOptions from '../components/DataTableViewOptions'
 import HotelCard from '../components/HotelCard'
 import PriceTrendCard from '../components/PriceTrendCard';
 import Loading from '../components/Loading'
+
 // 1. Define your columns
 // This tells the table exactly how to read your data and what to name the headers
 const columns = [
@@ -52,26 +53,34 @@ const PredictionResultsPage = (props) => {
   console.log('props hotel', props.hotel.id)
   console.log('props room', props.room.id)
 
-  useEffect(() => {
-    const fetchPrediction = async () => {
-      setIsLoading(true)
-      const newPrediction = await predictionService.postPrediction({room_id:props.room.id, property_id:props.hotel.id})
-      console.log('prediction', newPrediction.forecast)
-      setPrediction(newPrediction.forecast)
+  if (props.prediction.length === 0 || props.average2026 === {}) {
+    useEffect(() => {
+      const fetchPrediction = async () => {
+        setIsLoading(true)
+        const newPrediction = await predictionService.postPrediction({room_id:props.room.id, property_id:props.hotel.id})
+        console.log('prediction', newPrediction.forecast)
+        setPrediction(newPrediction.forecast)
+        setIsLoading(false)
+      }
+
+      const fetchAverage2026 = async () => {
+        const newAverage2026 = await predictionService.getAverage2026(props.room.id)
+        console.log('average2026', newAverage2026)
+        setAverage2026(newAverage2026)
+      }
+
+      fetchAverage2026()
+        .catch(console.error)
+      fetchPrediction()
+        .catch(console.error)
+    }, [])
+  } else {
+    useEffect(() => {
+      setPrediction(props.prediction)
+      setAverage2026(props.average2026)
       setIsLoading(false)
-    }
-
-    const fetchAverage2026 = async () => {
-      const newAverage2026 = await predictionService.getAverage2026(props.room.id)
-      console.log('average2026', newAverage2026)
-      setAverage2026(newAverage2026)
-    }
-
-    fetchAverage2026()
-      .catch(console.error)
-    fetchPrediction()
-      .catch(console.error)
-  }, [])
+    }, [])
+  }
 
   const table = useReactTable({
     data: prediction || [],
