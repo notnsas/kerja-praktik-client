@@ -57,7 +57,7 @@ const PredictionResultsPage = (props) => {
   if (!props.hasPredictionChanged) {
     useEffect(() => {
       const fetchPrediction = async () => {
-        setIsLoading(true)
+        // setIsLoading(true)
         const newPrediction = await predictionService.postPrediction({room_id:props.room.id, property_id:props.hotel.id})
         console.log('prediction', newPrediction.forecast)
         setPrediction(newPrediction.forecast)
@@ -74,7 +74,7 @@ const PredictionResultsPage = (props) => {
         .catch(console.error)
       fetchPrediction()
         .catch(console.error)
-    }, [])
+    }, [props.hotel.id, props.room.id])
   } else {
     useEffect(() => {
       setPrediction(props.prediction)
@@ -157,14 +157,6 @@ const PredictionResultsPage = (props) => {
               setSelectedHotel={props.setSelectedHotel}
               setSelectedRoom={props.setSelectedRoom}
               setHasPredictionChanged={props.setHasPredictionChanged}
-
-
-              // handlePrediction={handlePrediction}
-              // rooms={rooms}
-              // selectedRoom={selectedRoom}
-              // setSelectedHotel={setSelectedHotel}
-              // setSelectedRoom={setSelectedRoom}
-              // setHasPredictionChanged={setHasPredictionChanged}
             />
           </div>
           <ChartLineInteractive chartData={prediction}/>

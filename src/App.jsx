@@ -48,30 +48,29 @@ const App = () => {
   }, [selectedHotel.id])
 
   useEffect(() => {
-      const fetchPrediction = async () => {
-        // setIsLoading(true)
-        const newPrediction = await predictionService.postPrediction({room_id: selectedRoom.id, property_id: selectedHotel.id})
-        console.log('prediction', newPrediction.forecast)
-        setPrediction(newPrediction.forecast)
-        setHasPredictionChanged(true)
-      }
-  
-      const fetchAverage2026 = async () => {
-        const newAverage2026 = await predictionService.getAverage2026(selectedRoom.id)
-        console.log('average2026', newAverage2026)
-        setAverage2026(newAverage2026)
-      }
-      
-      fetchAverage2026()
-        .catch(console.error)
-      fetchPrediction()
-        .catch(console.error)
-      
-      console.log('prediction in app', prediction)
-      console.log('average2026 in app', average2026)
-      console.log('selectedRoom.id in app', selectedRoom.id)
-      console.log('selectedHotel.id in app', selectedHotel.id)
-    }, [selectedRoom.id, selectedHotel.id])
+    const fetchPrediction = async () => {
+      const newPrediction = await predictionService.postPrediction({room_id: selectedRoom.id, property_id: selectedHotel.id})
+      console.log('prediction', newPrediction.forecast)
+      setPrediction(newPrediction.forecast)
+      setHasPredictionChanged(true)
+    }
+
+    const fetchAverage2026 = async () => {
+      const newAverage2026 = await predictionService.getAverage2026(selectedRoom.id)
+      console.log('average2026', newAverage2026)
+      setAverage2026(newAverage2026)
+    }
+    
+    fetchAverage2026()
+      .catch(console.error)
+    fetchPrediction()
+      .catch(console.error)
+    
+    console.log('prediction in app', prediction)
+    console.log('average2026 in app', average2026)
+    console.log('selectedRoom.id in app', selectedRoom.id)
+    console.log('selectedHotel.id in app', selectedHotel.id)
+  }, [selectedRoom.id, selectedHotel.id])
 
   console.log('selectedhotel', selectedHotel)
   const navigate = useNavigate()
@@ -80,7 +79,15 @@ const App = () => {
     console.log("handle click")
     setSelectedHotel(newHotel)
     setSelectedRoom(newRoom)
-    navigate("/predictionresult")
+    console.log('newHotel', newHotel)
+    console.log('newRoom', newRoom)
+    navigate("/predictionresult", {
+      state: {
+        hotel: newHotel,
+        room: newRoom,
+        hasPredictionChanged: true,
+      }
+    })
   }
 
   const downloadPDF = async () => {
