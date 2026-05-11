@@ -33,7 +33,7 @@ const Box = (props) => {
 
           <form className="space-y-6">
             <DropDown items={props.hotels} formName="Hotel" selected={props.selectedHotel} setSelected={props.setSelectedHotel} />
-            <DropDown items={props.rooms} formName="Room" selected={props.selectedRoom} setSelected={props.setSelectedRoom} />
+            <DropDown items={props.rooms} formName="Tipe Kamar" selected={props.selectedRoom} setSelected={props.setSelectedRoom} />
             <button type="submit" onClick={(e) => props.handlePrediction(e, props.selectedHotel, props.selectedRoom)} className="w-full bg-primary rounded-lg mt-3 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-gray-800">Prediksi</button>
           </form>
         </div>
