@@ -4,7 +4,7 @@ import { CheckIcon, ChevronDownIcon } from '@heroicons/react/20/solid'
 import clsx from 'clsx'
 import { useState } from 'react'
 
-const DropDown = ({items, formName, selected, setSelected}) => {
+const DropDown = ({items, formName, selected, setSelected, setHasPredictionChanged}) => {
   
   console.log('selected', selected)
   console.log('items adalah', items)
@@ -14,7 +14,10 @@ const DropDown = ({items, formName, selected, setSelected}) => {
     <div className="mx-auto block h-8 w-full">
       <Listbox value={selected} onChange={setSelected}>
         <ListboxButton
-        onClick={() => console.log("CLICKED selected", setSelected)}
+        onClick={() => {
+          console.log("CLICKED selected", setSelected);
+          setHasPredictionChanged(false);
+        }}
           className={clsx(
             'relative block w-full rounded-lg border border-outline bg-surface-container-highest py-2 pr-8 pl-3 text-left text-sm/6 text-black',
             'focus:not-data-focus:outline-none data-focus:outline-2 data-focus:-outline-offset-2 data-focus:outline-white/25'

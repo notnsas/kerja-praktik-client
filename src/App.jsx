@@ -9,11 +9,6 @@ import PredictionPage from './pages/PredictionPage'
 import PredictionResultsPage from './pages/PredictionResultsPage.jsx'
 import PredictionInfographic from './pages/HomePage.jsx'
 
-// import "tailwindcss"
-// import personService from './services/persons'
-
-
-
 const App = () => {
   const [hotels, setHotels] = useState([])
   const [rooms, setRooms] = useState([])
@@ -21,6 +16,7 @@ const App = () => {
   const [selectedRoom, setSelectedRoom] = useState({ id: 350455, name: 'Double Room With Terrace' })
   const [isLoading, setIsLoading] = useState(true)
   const [prediction, setPrediction] = useState([])
+  const [hasPredictionChanged, setHasPredictionChanged] = useState(false)
   const [average2026, setAverage2026] = useState({})
 
   useEffect(() => {
@@ -55,6 +51,7 @@ const App = () => {
         const newPrediction = await predictionService.postPrediction({room_id: selectedRoom.id, property_id: selectedHotel.id})
         console.log('prediction', newPrediction.forecast)
         setPrediction(newPrediction.forecast)
+        setHasPredictionChanged(true)
         // setIsLoading(false)
       }
   
@@ -62,13 +59,15 @@ const App = () => {
         const newAverage2026 = await predictionService.getAverage2026(selectedRoom.id)
         console.log('average2026', newAverage2026)
         setAverage2026(newAverage2026)
+        // setHasPredictionChanged(true)
       }
-  
+      
       fetchAverage2026()
         .catch(console.error)
       fetchPrediction()
         .catch(console.error)
 
+      
       console.log('prediction in app', prediction)
       console.log('average2026 in app', average2026)
       console.log('selectedRoom.id in app', selectedRoom.id)
@@ -96,9 +95,9 @@ const App = () => {
   return (
     <div>
       <Routes> 
-        <Route path="/" element={<PredictionPage handlePrediction={handlePrediction} hotels={hotels} rooms={rooms} selectedHotel={selectedHotel} selectedRoom={selectedRoom} setSelectedHotel={setSelectedHotel} setSelectedRoom={setSelectedRoom}/>} />
+        <Route path="/" element={<PredictionPage handlePrediction={handlePrediction} hotels={hotels} rooms={rooms} selectedHotel={selectedHotel} selectedRoom={selectedRoom} setSelectedHotel={setSelectedHotel} setSelectedRoom={setSelectedRoom} setHasPredictionChanged={setHasPredictionChanged} />} />
         <Route path="/home" element={<PredictionInfographic hotel={selectedHotel} room={selectedRoom} />} />
-        <Route path="/predictionresult" element={<PredictionResultsPage hotel={selectedHotel} room={selectedRoom} prediction={prediction} average2026={average2026} />} />
+        <Route path="/predictionresult" element={<PredictionResultsPage hotel={selectedHotel} room={selectedRoom} prediction={prediction} average2026={average2026} hasPredictionChanged={hasPredictionChanged} />} />
       </Routes>
     </div>
   )

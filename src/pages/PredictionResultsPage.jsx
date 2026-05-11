@@ -53,7 +53,7 @@ const PredictionResultsPage = (props) => {
   console.log('props hotel', props.hotel.id)
   console.log('props room', props.room.id)
 
-  if (props.prediction.length === 0 || props.average2026 === {}) {
+  if (!props.hasPredictionChanged) {
     useEffect(() => {
       const fetchPrediction = async () => {
         setIsLoading(true)

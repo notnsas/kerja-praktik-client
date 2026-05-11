@@ -78,6 +78,7 @@ const PredictionPage = (props) => {
           selectedRoom={props.selectedRoom}
           setSelectedHotel={props.setSelectedHotel}
           setSelectedRoom={props.setSelectedRoom}
+          setHasPredictionChanged={props.setHasPredictionChanged}
         />
         <div className="w-[50%] flex flex-col h-full gap-4">
           <div>
