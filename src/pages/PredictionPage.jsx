@@ -111,8 +111,11 @@ const PredictionPage = (props) => {
                 content={"Menggunakan 12 model untuk meningkatkan stabilitas dan akurasi prediksi."} 
                 Icon={Cpu}
               />
-            <CardFeature heading={"Arsitektur Model"} content={"Menggunakan 12 model untuk meningkatkan stabilitas dan akurasi prediksi."} Icon={Cpu}/>
-            <CardFeature heading={"Algoritma Prediksi"} content={"Menggunakan teknologi terkini seperti LightGBM untuk analisis prediktif yang akurat."} Icon={Brain}/>
+            <DialogImage 
+              heading={"Algoritma Prediksi"} 
+              content={"Menggunakan teknologi terkini seperti LightGBM untuk analisis prediktif yang akurat."} 
+              Icon={Brain}
+            />
 
           {/* </div> */}
           <div className="flex flex-row w-full justify-between">
