@@ -30,14 +30,30 @@ import {
 } from "@/components/ui/map"
 import { HR } from "flowbite-react"
 import { Brain, Cpu } from "lucide-react"
+import { useState, useEffect } from "react"
 
 const PredictionPage = (props) => {
+  const [viewport, setViewport] = useState({
+    center: [-74.006, 40.7128],
+    zoom: 8,
+    bearing: 0,
+    pitch: 0,
+  })
+
   console.log('props in prediction', props)
   console.log('rooms in prediction', props.rooms)
 
   console.log('props.selectedHotel.latitude', props.selectedHotel.latitude);
   console.log('props.selectedHotel.longitude', props.selectedHotel.longitude);
-  
+
+  useEffect(() => {
+    setViewport(prev => ({
+      ...prev,
+      center: [props.selectedHotel.longitude, props.selectedHotel.latitude],
+      zoom: 11
+    }));
+  }, [props.selectedHotel]);
+
   return (
     <div className="flex flex-col items-center w-full h-full">
       <div className="relative w-full h-[250px] md:h-[320px] lg:h-[400px] overflow-hidden">
@@ -166,7 +182,8 @@ const PredictionPage = (props) => {
                 </CardDescription>
               </CardHeader>
               <Map 
-                center={[ props.selectedHotel.longitude,props.selectedHotel.latitude ]} 
+                viewport={viewport}
+                onViewportChange={setViewport}
                 zoom={11}
                 theme="light"
               >
