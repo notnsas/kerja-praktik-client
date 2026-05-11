@@ -7,6 +7,7 @@ import NavigationBar from '../components/NavigationBar'
 import TutorialCard from "../components/TutorialCard"
 import DividerWithText from "../components/DividerWithText"
 import HotelButtons from "../components/HotelButtons"
+import DialogImage from "../components/DialogImage"
 import { motion } from "motion/react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -34,7 +35,7 @@ import { useState, useEffect } from "react"
 
 const PredictionPage = (props) => {
   const [viewport, setViewport] = useState({
-    center: [-74.006, 40.7128],
+    center: [props.selectedHotel.longitude, props.selectedHotel.latitude],
     zoom: 8,
     bearing: 0,
     pitch: 0,
@@ -105,6 +106,11 @@ const PredictionPage = (props) => {
           </div>
       
           {/* <div className="flex flex-col gap-5"> */}
+            <DialogImage 
+                heading={"Arsitektur Model"} 
+                content={"Menggunakan 12 model untuk meningkatkan stabilitas dan akurasi prediksi."} 
+                Icon={Cpu}
+              />
             <CardFeature heading={"Arsitektur Model"} content={"Menggunakan 12 model untuk meningkatkan stabilitas dan akurasi prediksi."} Icon={Cpu}/>
             <CardFeature heading={"Algoritma Prediksi"} content={"Menggunakan teknologi terkini seperti LightGBM untuk analisis prediktif yang akurat."} Icon={Brain}/>
 
