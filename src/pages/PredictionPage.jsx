@@ -107,13 +107,15 @@ const PredictionPage = (props) => {
       
           {/* <div className="flex flex-col gap-5"> */}
             <DialogImage 
-                heading={"Arsitektur Model"} 
+                heading={"Arsitektur Model"}
+                src={"static/model_arsitektur.png"}
                 content={"Menggunakan 12 model untuk meningkatkan stabilitas dan akurasi prediksi."} 
                 Icon={Cpu}
               />
             <DialogImage 
-              heading={"Algoritma Prediksi"} 
-              content={"Menggunakan teknologi terkini seperti LightGBM untuk analisis prediktif yang akurat."} 
+              heading={"Algoritma Prediksi"}
+              src={"static/lightgbm_arsitektur.png"}  
+              content={"Menggunakan teknologi terkini yaitu LightGBM untuk analisis prediktif yang akurat."} 
               Icon={Brain}
             />
 

@@ -12,18 +12,18 @@ import { Cpu } from "lucide-react"
 const DialogImage = (props) => {
   return (
     <div>
-      <Dialog>
+      <Dialog className="min-w-full">
         <DialogTrigger className="text-left">
           <CardFeature heading={props.heading} content={props.content} Icon={props.Icon}/>
         </DialogTrigger>
-        <DialogContent>
+        <DialogContent className="min-w-[600px]">
           <DialogHeader>
-            <DialogTitle>Are you absolutely sure?</DialogTitle>
+            <DialogTitle>{props.heading}</DialogTitle>
             <DialogDescription>
-              This action cannot be undone. This will permanently delete your account
-              and remove your data from our servers.
+              {props.content}
             </DialogDescription>
           </DialogHeader>
+          <img src={props.src} alt={props.heading} className="w-[1000px] h-auto"/>
         </DialogContent>
       </Dialog>
     </div>
