@@ -85,7 +85,7 @@ const App = () => {
       state: {
         hotel: newHotel,
         room: newRoom,
-        hasPredictionChanged: true,
+        hasPredictionChanged: false,
       }
     })
   }

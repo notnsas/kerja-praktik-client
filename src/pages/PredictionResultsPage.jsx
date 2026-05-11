@@ -54,34 +54,24 @@ const PredictionResultsPage = (props) => {
   console.log('props hotel', props.hotel.id)
   console.log('props room', props.room.id)
 
-  if (!props.hasPredictionChanged) {
-    useEffect(() => {
-      const fetchPrediction = async () => {
-        // setIsLoading(true)
-        const newPrediction = await predictionService.postPrediction({room_id:props.room.id, property_id:props.hotel.id})
-        console.log('prediction', newPrediction.forecast)
-        setPrediction(newPrediction.forecast)
-        setIsLoading(false)
-      }
+  useEffect(() => {
+  const run = async () => {
+    // setIsLoading(true)
 
-      const fetchAverage2026 = async () => {
-        const newAverage2026 = await predictionService.getAverage2026(props.room.id)
-        console.log('average2026', newAverage2026)
-        setAverage2026(newAverage2026)
-      }
+    const newPrediction = await predictionService.postPrediction({
+      room_id: props.room.id,
+      property_id: props.hotel.id
+    })
 
-      fetchAverage2026()
-        .catch(console.error)
-      fetchPrediction()
-        .catch(console.error)
-    }, [props.hotel.id, props.room.id])
-  } else {
-    useEffect(() => {
-      setPrediction(props.prediction)
-      setAverage2026(props.average2026)
-      setIsLoading(false)
-    }, [])
+    const newAverage2026 = await predictionService.getAverage2026(props.room.id)
+
+    setPrediction(newPrediction.forecast)
+    setAverage2026(newAverage2026)
+    setIsLoading(false)
   }
+
+    run().catch(console.error)
+  }, [props.hotel.id, props.room.id, props.hasPredictionChanged])
 
   const table = useReactTable({
     data: prediction || [],
