@@ -6,8 +6,8 @@ import PhoneButton from "../components/PhoneButton"
 import NavigationBar from '../components/NavigationBar'
 import TutorialCard from "../components/TutorialCard"
 import DividerWithText from "../components/DividerWithText"
+import HotelButtons from "../components/HotelButtons"
 import { motion } from "motion/react"
-import { HotelButtons } from "../components/HotelButton"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -135,12 +135,11 @@ const PredictionPage = (props) => {
           <div className="flex flex-col items-center gap-4 w-[70%] h-fit">
             <CardContent className="space-y-1">
               <p className="text-2xl font-bold tracking-tight text-white uppercase">
-                Hotel Abams Gili
+                {props.selectedHotel.name}
               </p>
               <div className="h-[2px] w-12 bg-orange-500 rounded-full" />
             </CardContent>
             <p className="text-on-primary text-justify">
-              {/* Aria Santoso is a 27-year-old front desk supervisor working at The Westin Jakarta who is passionate about hospitality and luxury hotel experiences. Originally from Yogyakarta, she started her career as a hotel intern and gradually worked her way up through hard work and attention to detail. Known for staying calm during stressful situations, Aria enjoys creating memorable experiences for guests and has a soft spot for elegant hotel interiors, signature scents, and cozy lounge music. Outside of work, she loves café hopping, traveling, and making aesthetic content about hotel room setups and hidden staycation spots. */}
               {props.selectedHotel.description}
 
             </p>
@@ -160,11 +159,11 @@ const PredictionPage = (props) => {
               <CardHeader className="pt-2">
                 <CardTitle>Maps</CardTitle>
                 <CardDescription>
-                  Maps dari hotel gili trawangan
+                  Maps dari {props.selectedHotel.name}
                 </CardDescription>
               </CardHeader>
-              <Map center={[-74.006, 40.7128]} zoom={11}>
-                <MapMarker longitude={-74.006} latitude={40.7128}>
+              <Map center={[116.04018144232973, -8.351140641747941]} zoom={11}>
+                <MapMarker longitude={116.04018144232973} latitude={-8.351140641747941}>
                   <MarkerContent />
                 </MapMarker>
                 <MapControls />
@@ -188,7 +187,7 @@ const PredictionPage = (props) => {
               </ul>
               </CardContent>
             </Card>
-            <HotelButtons />
+            <HotelButtons mapsUrl={'https://maps.app.goo.gl/GWAAuRssGWSj5hd28'} bookingUrl={'https://www.booking.com/index.html?aid=2311236;label=en-id-booking-desktop-rKWGitvwSYmk4M4y_JbUbgS652796016228:pl:ta:p1:p2:ac:ap:neg:fi:tikwd-2799674177:lp9246302:li:dec:dm;ws=&gad_source=1&gad_campaignid=19655505996&gclid=Cj0KCQjw_IXQBhCkARIsADqELbLWi_B24Ewz1Ld7v3Y3cBwsXvnE-aa2NCvaxea6wceN7PaoC_Rh4L0aAsPQEALw_wcB&chal_t=1778491309549&force_referer=https%3A%2F%2Fwww.google.com%2F'} />
             
           </div>
 
